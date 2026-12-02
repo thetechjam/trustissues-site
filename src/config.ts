@@ -8,7 +8,7 @@ export const SITE = {
   url: 'https://trustissues.thetechjam.com',
   tagline: 'Your phone is the narrator.',
   description:
-    'Trust Issues is a social-deduction party game for iPhone. Werewolves, a Seer, a Doctor and a village full of liars. Every player uses their own phone, and the app runs the night, the day and the vote.',
+    'A social-deduction party game for iPhone. Pass one phone around or join a room on your own. The app runs the night, the day and the vote. Someone here is lying.',
   locale: 'en_US',
   themeColor: '#0B0E1A',
   ogImage: '/og.png',
