@@ -38,17 +38,17 @@ const steps = [
   {
     glyph: 'code',
     title: 'Everyone joins',
-    body: 'Friends punch in the five-character room code on their own phones. Across the couch or across the country.',
+    body: 'Friends punch in the five-character room code on their own phones. Across the couch or across the country. Or skip the codes and pass one phone around.',
   },
   {
     glyph: 'cards',
     title: 'Secret roles',
-    body: 'Each phone deals one card, privately. Hold to reveal. No screen-peeking. You know what you are. Probably.',
+    body: 'Every player gets one card, privately. Hold to reveal. No screen-peeking. You know what you are. Probably.',
   },
   {
     glyph: 'vote',
     title: 'Night, day, vote',
-    body: 'Phones run the night in silence. By day you argue out loud, then vote someone out. Repeat until one side is standing.',
+    body: 'The app runs the night in silence. By day you argue out loud, then vote someone out. Repeat until one side is standing.',
   },
 ] as const;
 ---
@@ -87,13 +87,13 @@ const steps = [
         </div>
         <div class="hero-bottom">
         <p class="hero-sub">
-          A werewolf-style social deduction game where every player uses their own phone and the app is the narrator. Nobody sits out to run
-          the game. Everybody gets to be a suspect.
+          A werewolf-style party game where the app is the narrator. Pass one phone around the table, or everyone joins a room on their own
+          phone. Nobody sits out to run the game. Everybody gets to be a suspect.
         </p>
         <CtaGroup />
         <ul class="hero-facts" aria-label="At a glance">
           <li><Glyph name="people" /> {SITE.minPlayers}+ players</li>
-          <li><Glyph name="wifi" /> Same room or remote</li>
+          <li><Glyph name="wifi" /> One phone or one each</li>
           <li><Glyph name="phone" /> iOS {SITE.minIOS.replace('.0', '')}+</li>
         </ul>
         </div>
@@ -108,7 +108,7 @@ const steps = [
         <p class="eyebrow"><Glyph name="moon" class="eyebrow-glyph" /> How it plays</p>
         <h2 id="how-title">A night, a day, a funeral.</h2>
         <p>
-          The classic party game, minus the poor soul with the script. Your phones deal the roles, run the night in silence and count the
+          The classic party game, minus the poor soul with the script. The app deals the roles, runs the night in silence and counts the
           votes. You bring the accusations.
         </p>
       </div>
@@ -180,14 +180,14 @@ const steps = [
         />
       </div>
       <div class="friends-copy" data-reveal>
-        <p class="eyebrow sun"><Glyph name="sun" class="eyebrow-glyph" /> Every phone is the narrator</p>
+        <p class="eyebrow sun"><Glyph name="sun" class="eyebrow-glyph" /> The app is the narrator</p>
         <h2 id="friends-title">Nobody has to sit out and read the script.</h2>
         <p>
           In the old version, one friend runs the game and never gets to play. Here the app is the emcee: it deals the cards, wakes the wolves,
           whispers to the Seer and announces the morning news. Out loud, everyone’s a suspect. Including the host.
         </p>
         <ul class="ticks">
-          <li><strong>Private by design.</strong> Your role lives on your phone, not on a card someone can glimpse.</li>
+          <li><strong>Private by design.</strong> Your role shows up for you alone, not on a card someone can glimpse.</li>
           <li><strong>Hands-free nights.</strong> No “everyone close your eyes” from a human who then knows everything.</li>
           <li><strong>Dead, not gone.</strong> Eliminated players get last words and watch the rest unfold.</li>
         </ul>
@@ -221,7 +221,6 @@ const steps = [
         }
       </ul>
     </div>
-    <p class="container shots-note">Captured from a pre-release build. Details may differ slightly in the current version.</p>
   </section>
 
   <!-- ============ PLAY ANYWHERE (day) ============ -->
@@ -773,10 +772,6 @@ const steps = [
   }
   .gallery {
     padding-bottom: calc(var(--space-section) * 0.6);
-  }
-  .shots-note {
-    font-size: var(--step--1);
-    color: var(--text-secondary);
   }
 
   /* ---------- Play anywhere ---------- */

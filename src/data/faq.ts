@@ -19,7 +19,7 @@ export const FAQ: Faq[] = [
   {
     id: 'everyone-needs-app',
     q: 'Does everyone need the app?',
-    a: 'For the full experience, yes: each player joins the host’s room from their own iPhone with a 5-character room code, and their role stays private on their own screen. No account or sign-up is needed. If not everyone has the app, pass-and-play runs a whole game on one iPhone passed around the table.',
+    a: 'No. Pass-and-play runs a whole game on one iPhone passed around the table. Or each player joins the host’s room from their own iPhone with a 5-character code, so roles stay private on their own screen. No account or sign-up either way.',
   },
   {
     id: 'remote',
@@ -59,7 +59,7 @@ export const FAQ: Faq[] = [
   {
     id: 'nickname',
     q: 'What should I use as a nickname?',
-    a: 'Anything your friends will recognize. Your nickname is visible to everyone in the room and appears in the narrator’s log (“The sun rises. Sam didn’t.”), so skip your full name or anything you wouldn’t say out loud at a party.',
+    a: 'Anything your friends will recognize. Your nickname is visible to everyone in the room and appears in the narrator’s log (“The sun rises. Casey didn’t.”), so skip your full name or anything you wouldn’t say out loud at a party.',
   },
 ];
 
