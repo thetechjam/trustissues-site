@@ -38,7 +38,7 @@ const steps = [
   {
     glyph: 'code',
     title: 'Everyone joins',
-    body: 'Friends punch in the five-character room code on their own phones. Across the couch or across the country.',
+    body: 'Friends punch in the five-character room code on their own phones. Across the couch or across the country. Or skip the codes and pass one phone around.',
   },
   {
     glyph: 'cards',
@@ -87,13 +87,13 @@ const steps = [
         </div>
         <div class="hero-bottom">
         <p class="hero-sub">
-          A werewolf-style social deduction game where every player uses their own phone and the app is the narrator. Nobody sits out to run
-          the game. Everybody gets to be a suspect.
+          A werewolf-style party game where the app is the narrator. Pass one phone around the table, or everyone joins a room on their own
+          phone. Nobody sits out to run the game. Everybody gets to be a suspect.
         </p>
         <CtaGroup />
         <ul class="hero-facts" aria-label="At a glance">
           <li><Glyph name="people" /> {SITE.minPlayers}+ players</li>
-          <li><Glyph name="wifi" /> Same room or remote</li>
+          <li><Glyph name="wifi" /> One phone or one each</li>
           <li><Glyph name="phone" /> iOS {SITE.minIOS.replace('.0', '')}+</li>
         </ul>
         </div>
@@ -221,7 +221,6 @@ const steps = [
         }
       </ul>
     </div>
-    <p class="container shots-note">Captured from a pre-release build. Details may differ slightly in the current version.</p>
   </section>
 
   <!-- ============ PLAY ANYWHERE (day) ============ -->
@@ -773,10 +772,6 @@ const steps = [
   }
   .gallery {
     padding-bottom: calc(var(--space-section) * 0.6);
-  }
-  .shots-note {
-    font-size: var(--step--1);
-    color: var(--text-secondary);
   }
 
   /* ---------- Play anywhere ---------- */

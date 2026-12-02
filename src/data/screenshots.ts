@@ -1,7 +1,7 @@
 /**
- * Home-page screenshot gallery. These are real pre-release captures from the
- * app's DEBUG demo mode (copied from ~/Projects/trust-issues/design/app-store-screenshots/,
- * 1320x2868, 6.9" iPhone).
+ * Home-page screenshot gallery. These are real captures from the app's DEBUG
+ * demo mode (copied from ~/Projects/trust-issues/design/app-store-screenshots/,
+ * 1320x2868, 6.9" iPhone; recaptured 2026-12-02 after 1.0.2).
  *
  * To swap in final App Store screenshots: drop the new PNGs into
  * src/assets/screenshots/, update the imports below, and keep `alt` accurate.
@@ -53,14 +53,14 @@ export const SCREENSHOTS: Shot[] = [
     label: 'Discussion',
     phase: 'day',
     caption: 'Somebody in this room is very good at eye contact.',
-    alt: 'Day 1 discussion screen with a gold countdown ring at 2:59 and the living players below.',
+    alt: 'Day 1 discussion screen with a gold countdown ring at 2:57 and the living players below.',
   },
   {
     image: vote,
     label: 'The vote',
     phase: 'day',
     caption: 'Point fingers. Officially, this time.',
-    alt: 'Voting screen: “Point fingers. Officially, this time.” with vote cards for Sam, Riley, Morgan and Quinn.',
+    alt: 'Voting screen: “Point fingers. Officially, this time.” with vote cards for Casey, Riley, Drew and Quinn.',
   },
   {
     image: gameover,
