@@ -1,4 +1,5 @@
 ---
+import Analytics from '../components/Analytics.astro';
 import '../styles/global.css';
 import nunitoWoff2 from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
@@ -59,6 +60,7 @@ const ogImage = absoluteUrl(SITE.ogImage);
     <meta name="twitter:image:alt" content={SITE.ogImageAlt} />
 
     {jsonLd.map((node) => <script type="application/ld+json" set:html={JSON.stringify(node)} />)}
+    <Analytics />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

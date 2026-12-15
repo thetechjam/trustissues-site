@@ -8,7 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { SITE } from '../config';
 
-const effective = 'November 19, 2026';
+const effective = 'December 15, 2026';
 const mail = `mailto:${SITE.email}`;
 const toc: [string, string][] = [
   ['who', 'Who we are'],
@@ -30,7 +30,7 @@ const deleteMail = `mailto:${SITE.email}?subject=${encodeURIComponent('Trust Iss
 
 <BaseLayout
   title="Privacy Policy"
-  description="How Trust Issues handles your data: no accounts, ads, analytics or tracking. Online games store a nickname, an anonymous ID and game state in Google Firebase."
+  description="How Trust Issues handles your data: the app has no accounts, ads, analytics or tracking. Online games store a nickname, an anonymous ID and game state in Google Firebase."
 >
   <PageHeader eyebrow="Legal" title="Privacy Policy" narrator="Somebody here is lying. It isn’t this page.">
     <p class="meta">Effective {effective}</p>
@@ -49,7 +49,7 @@ const deleteMail = `mailto:${SITE.email}?subject=${encodeURIComponent('Trust Iss
         <h2 id="glance-title">At a glance</h2>
         <ul>
           <li><strong>No accounts.</strong> No email, phone number, password or sign-up.</li>
-          <li><strong>No ads, no analytics, no tracking.</strong> We don’t sell or share your data, and we don’t track you across apps or websites.</li>
+          <li><strong>No ads, no analytics, no tracking in the app.</strong> We don’t sell or share your data, and we don’t track you across apps or websites. This website uses Google Analytics to count visits (<a href="#website">details</a>).</li>
           <li>
             <strong>Online games</strong> store the nickname you type, an anonymous ID and the game itself in Google Firebase, so every phone in
             the room stays in sync.
@@ -221,8 +221,14 @@ const deleteMail = `mailto:${SITE.email}?subject=${encodeURIComponent('Trust Iss
 
         <h2 id="website">This website</h2>
         <p>
-          trustissues.thetechjam.com is a static website hosted by Netlify. It has no accounts, no forms, no cookies, no analytics and no
-          advertising or tracking scripts, and its fonts are served from the site itself rather than third-party font services. Like any web
+          trustissues.thetechjam.com is a static website hosted by Netlify. It has no accounts, no forms and no advertising, and its fonts are
+          served from the site itself rather than third-party font services. We use Google Analytics 4 to count visits and see which pages
+          people read, so we know whether the site is useful. Google Analytics sets first-party cookies and receives information such as the
+          pages you view, how you arrived, your browser and device type and an approximate location. Google Signals and ad personalization
+          are turned off, and we don’t use this data for advertising or to identify you.
+          See <a href="https://policies.google.com/privacy" rel="noopener">Google’s Privacy Policy</a>; you can opt out with your browser’s
+          privacy settings or the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out add-on</a>.
+          The app itself doesn’t include Google Analytics. Like any web
           host, Netlify processes technical data such as your IP address, browser type and the pages requested in server logs to deliver the site
           and protect it from abuse. See <a href="https://www.netlify.com/privacy/" rel="noopener">Netlify’s Privacy Policy</a>. If you email us,
           we use your message and address only to reply.
