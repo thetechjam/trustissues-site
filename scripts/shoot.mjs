@@ -5,7 +5,16 @@ import { mkdir } from 'node:fs/promises';
 
 const [base = 'http://localhost:4400', out = '/tmp/ti-shots'] = process.argv.slice(2);
 await mkdir(out, { recursive: true });
-const pages = { home: '/', privacy: '/privacy/', support: '/support/', terms: '/terms/', '404': '/this-url-is-lying/' };
+const pages = {
+  home: '/',
+  mafia: '/how-to-play-mafia/',
+  werewolf: '/werewolf-rules/',
+  'games-like-mafia': '/games-like-mafia/',
+  privacy: '/privacy/',
+  support: '/support/',
+  terms: '/terms/',
+  '404': '/this-url-is-lying/',
+};
 const sizes = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } };
 const browser = await chromium.launch();
 for (const [vname, viewport] of Object.entries(sizes)) {

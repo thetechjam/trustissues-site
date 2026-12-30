@@ -1,0 +1,42 @@
+---
+/**
+ * Renders typed inline `TextPart[]` segments from `src/data/guides.ts` with
+ * zero Astro template whitespace collapse.
+ *
+ * Role colors (`--role-*`) are only ever used for exact Trust Issues roles,
+ * and Werewolf maps to `--role-werewolf-tint` for WCAG AA (>= 4.5:1)
+ * contrast on dark surfaces.
+ */
+import type { TextPart } from '../data/guides';
+
+interface Props {
+  parts: readonly TextPart[];
+}
+const { parts } = Astro.props;
+---
+
+{
+  parts.map((part) =>
+    typeof part === 'string' ? (
+      part
+    ) : part.kind === 'link' ? (
+      <a href={part.href}>{part.label}</a>
+    ) : part.kind === 'strong' ? (
+      <strong>{part.text}</strong>
+    ) : (
+      <span
+        class="role-term"
+        style={`--role-term: var(--role-${part.role === 'werewolf' ? 'werewolf-tint' : part.role})`}
+      >
+        {part.text}
+      </span>
+    ),
+  )
+}
+
+<style>
+  .role-term {
+    color: var(--role-term);
+    font-weight: 650;
+  }
+</style>

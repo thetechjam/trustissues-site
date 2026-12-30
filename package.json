@@ -10,6 +10,7 @@
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro build",
+    "check:dist": "node scripts/check-dist.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "og": "node scripts/build-og.mjs",

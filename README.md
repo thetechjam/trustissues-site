@@ -12,6 +12,7 @@ Intended URL: **https://trustissues.thetechjam.com**
 | Privacy Policy | `/privacy/` | Privacy Policy URL |
 | Support (+ FAQ) | `/support/` | Support URL |
 | Terms of Use | `/terms/` | — |
+| Guides (`src/data/guides.ts`, `src/pages/[slug].astro`) | `/how-to-play-mafia/`, `/werewolf-rules/`, `/games-like-mafia/` | — |
 | 404 | `/404.html` | — |
 
 ## Stack
@@ -25,8 +26,9 @@ framework; the only JS is a tiny reveal-on-scroll enhancement. Everything works 
 ```sh
 npm install
 npm run dev       # http://localhost:4321
-npm run check     # astro check (types)
-npm run build     # -> dist/
+npm run check      # astro check (types)
+npm run build      # -> dist/
+npm run check:dist # verify built HTML, JSON-LD, links, sitemap
 npm run preview
 npm run icons     # regenerate favicons/PWA icons from scripts/source/app-icon-1024.png
 npm run og        # regenerate public/og.png (needs `npx playwright install chromium` once)
@@ -38,7 +40,7 @@ Netlify, auto-deploying from `main`. Live at https://trustissues.thetechjam.com 
 and https://trustissues.netlify.app. Build `npm run build`, publish `dist`, Node 24 — all in
 `netlify.toml`, which also sets security headers and immutable caching for `/_astro/*`.
 
-CI: `.github/workflows/ci.yml` runs `npm ci`, `npm run check`, `npm run build` on every push/PR.
+CI: `.github/workflows/ci.yml` runs `npm ci`, `npm run check`, `npm run build`, `npm run check:dist` on every push/PR.
 
 ## Launch-day switches (`src/config.ts`)
 

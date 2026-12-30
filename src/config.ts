@@ -40,6 +40,7 @@ export const APP_STORE_ID: string | null = '6788814599';
 export const NAV = [
   { href: '/#how-it-plays', label: 'How it plays' },
   { href: '/#roles', label: 'Roles' },
+  { href: '/#guides', label: 'Guides' },
   { href: '/support/', label: 'Support' },
   { href: '/privacy/', label: 'Privacy' },
 ] as const;
