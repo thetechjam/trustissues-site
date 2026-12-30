@@ -81,7 +81,7 @@ function extractIds(html) {
   const ids = new Set();
   const clean = stripScriptsAndStyles(html);
   for (const tagMatch of clean.matchAll(/<[a-zA-Z][a-zA-Z0-9:-]*\b[^>]*>/g)) {
-    const idMatch = tagMatch[0].match(/\bid=(?:"([^"]+)"|'([^']+)'|([^\s"'=<>`]+))/i);
+    const idMatch = tagMatch[0].match(/(?<=[\s])id=(?:"([^"]+)"|'([^']+)'|([^\s"'=<>`]+))/i);
     if (idMatch) {
       const id = decodeEntities(idMatch[1] ?? idMatch[2] ?? idMatch[3] ?? '');
       if (id) ids.add(id);
@@ -100,7 +100,7 @@ async function discoverReservedRoutes(pagesDir) {
     } else if (entry.isDirectory()) {
       const subEntries = await readdir(path.join(pagesDir, entry.name), { withFileTypes: true });
       const hasIndexRoute = subEntries.some((sub) => sub.isFile() && INDEX_PAGE_RE.test(sub.name));
-      if (hasIndexRoute || subEntries.some((sub) => !sub.name.startsWith('_'))) {
+      if (hasIndexRoute) {
         reserved.add(entry.name);
       }
     }
@@ -322,7 +322,7 @@ if (!(await exists(DIST))) {
       if (faqNode) {
         const jsonFaqs = Array.isArray(faqNode.mainEntity) ? faqNode.mainEntity : [];
         // Strictly scope FAQ <details> extraction to the #faq section.
-        const faqSectionMatch = html.match(/<section\b[^>]*\bid=["']faq["'][^>]*>([\s\S]*?)<\/section>/i);
+        const faqSectionMatch = html.match(/<section\b[^>]*\sid=["']faq["'][^>]*>([\s\S]*?)<\/section>/i);
         if (!faqSectionMatch) {
           fail(`${rel}: missing <section id="faq"> for FAQ parity verification`);
         } else {

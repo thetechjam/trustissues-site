@@ -26,7 +26,7 @@ export function getStaticPaths() {
     } else if (entry.isDirectory()) {
       const subEntries = readdirSync(path.join(pagesDir, entry.name), { withFileTypes: true });
       const hasIndexRoute = subEntries.some((sub) => sub.isFile() && indexPageRe.test(sub.name));
-      if (hasIndexRoute || subEntries.some((sub) => !sub.name.startsWith('_'))) {
+      if (hasIndexRoute) {
         reservedRoutes.add(entry.name);
       }
     }

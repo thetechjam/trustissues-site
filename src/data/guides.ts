@@ -531,7 +531,7 @@ export const GUIDES: Guide[] = [
                   ['3–4 ', { kind: 'role', role: 'werewolf', text: 'Werewolves' }],
                   ['1 ', { kind: 'role', role: 'seer', text: 'Seer' }, ', 1 ', { kind: 'role', role: 'doctor', text: 'Doctor' }],
                   ['9+ ', { kind: 'role', role: 'villager', text: 'Villagers' }, ' (optional: substitute ', { kind: 'role', role: 'villager', text: 'Villagers' }, ' with ', { kind: 'role', role: 'hunter', text: 'Hunter' }, ', ', { kind: 'role', role: 'minion', text: 'Minion' }, ', ', { kind: 'role', role: 'jester', text: 'Jester' }, ', or house roles)'],
-                  ['16 players: 4 ', { kind: 'role', role: 'werewolf', text: 'Werewolves' }, ' + 1 ', { kind: 'role', role: 'seer', text: 'Seer' }, ' + 1 ', { kind: 'role', role: 'doctor', text: 'Doctor' }, ' + 1 ', { kind: 'role', role: 'hunter', text: 'Hunter' }, ' + 1 ', { kind: 'role', role: 'minion', text: 'Minion' }, ' + 1 ', { kind: 'role', role: 'jester', text: 'Jester' }, ' + 8 ', { kind: 'role', role: 'villager', text: 'Villagers' }, ' (16 total)'],
+                  ['16 players: 4 ', { kind: 'role', role: 'werewolf', text: 'Werewolves' }, ' + 1 ', { kind: 'role', role: 'seer', text: 'Seer' }, ' + 1 ', { kind: 'role', role: 'doctor', text: 'Doctor' }, ' + 1 ', { kind: 'role', role: 'hunter', text: 'Hunter' }, ' + 1 ', { kind: 'role', role: 'minion', text: 'Minion' }, ' + 1 ', { kind: 'role', role: 'jester', text: 'Jester' }, ' + 7 ', { kind: 'role', role: 'villager', text: 'Villagers' }, ' (16 total)'],
                 ],
               },
             ],
@@ -1027,7 +1027,7 @@ export const GUIDES: Guide[] = [
               ],
               [
                 { kind: 'strong', text: 'The Resistance: Avalon (Indie Boards & Cards):' },
-                ' 5–10 players, no moderator, no elimination. Instead of voting players out, the table votes on teams to send on up to five quests (the game ends as soon as three quests succeed or three fail, or after five consecutive rejected teams). Team-approval votes are public while quest outcomes are anonymous, making it a favorite for groups who love pure deduction.',
+                ' 5–10 players, no moderator, no elimination. Instead of voting players out, the table votes on teams to send on up to five quests (Evil wins at three failed quests or five consecutive rejected teams; if Good passes three quests, Evil still gets one final Assassin guess at Merlin). Team-approval votes and quest totals are public while individual quest card submissions are anonymous, making it a favorite for groups who love pure deduction.',
               ],
               [
                 { kind: 'strong', text: 'Secret Hitler:' },
