@@ -11,11 +11,12 @@ interface Props {
   /** Page title; omitted on the home page. */
   title?: string;
   description?: string;
+  ogType?: 'website' | 'article';
   jsonLd?: JsonLd[];
   noindex?: boolean;
 }
 
-const { title, description = SITE.description, jsonLd = [], noindex = false } = Astro.props;
+const { title, description = SITE.description, ogType = 'website', jsonLd = [], noindex = false } = Astro.props;
 
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — the party game where your phone is the narrator`;
 const canonical = absoluteUrl(Astro.url.pathname);
@@ -45,7 +46,7 @@ const ogImage = absoluteUrl(SITE.ogImage);
 
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:locale" content={SITE.locale} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -59,7 +60,7 @@ const ogImage = absoluteUrl(SITE.ogImage);
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={SITE.ogImageAlt} />
 
-    {jsonLd.map((node) => <script type="application/ld+json" set:html={JSON.stringify(node)} />)}
+    {jsonLd.map((node) => <script type="application/ld+json" set:html={JSON.stringify(node).replace(/</g, '\\u003c')} />)}
     <Analytics />
   </head>
   <body>

@@ -19,9 +19,12 @@ Static Astro 7 site for the Trust Issues iOS app (app repo: `~/Projects/trust-is
 | `src/data/roles.ts` | Roles: names/blurbs/details lifted from the app's `Game/Role+Presentation.swift` |
 | `src/data/screenshots.ts` | Gallery images + narrator captions |
 | `src/data/faq.ts` | Support FAQ (also feeds FAQPage JSON-LD and the home teaser) — plain text only |
-| `src/lib/jsonld.ts` | Organization / WebSite / MobileApplication / FAQPage |
+| `src/data/guides.ts` | Single source for evergreen game guides (`/how-to-play-mafia/`, `/werewolf-rules/`, `/games-like-mafia/`) + `guidePlainText()` |
+| `src/pages/[slug].astro` | Dynamic guide template (`getStaticPaths` over `GUIDES`) with Article, BreadcrumbList, and FAQPage JSON-LD |
+| `src/lib/jsonld.ts` | Organization / WebSite / MobileApplication / FAQPage / Article / BreadcrumbList |
 | `src/layouts/BaseLayout.astro` | `<head>`: canonical, OG/Twitter, icons, JSON-LD |
 | `src/components/Glyph.astro` | Original SVG stand-ins for the app's SF Symbols (one per concept) |
+| `scripts/check-dist.mjs` | Post-build check (`npm run check:dist`): H1s, canonicals, JSON-LD/FAQ parity, whitespace, internal links, footer, sitemap |
 | `scripts/build-og.mjs`, `scripts/build-icons.mjs` | Regenerate `public/og.png` and favicons |
 | `scripts/shoot.mjs` | Playwright full-page screenshots for visual QA |
 | `~/Projects/trust-issues/docs/privacy-audit/` | Internal privacy audit + App Store label guide (`PRIVACY_AUDIT.md`, `APP_PRIVACY_NOTES.md`; kept in the private app repo) |
@@ -67,7 +70,7 @@ effective date when the policy changes.
 
 ## Verify checklist (before every commit)
 
-1. `npm run check && npm run build` — zero errors, zero warnings.
+1. `npm run check && npm run build && npm run check:dist` — zero errors, zero warnings.
 2. `npm run preview -- --port 4400` then `node scripts/shoot.mjs http://localhost:4400 /tmp/ti-shots`
    and look at desktop (1440) + mobile (390) shots of every page you touched. Script also
    reports horizontal overflow.

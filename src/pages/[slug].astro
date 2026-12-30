@@ -1,0 +1,506 @@
+---
+import { existsSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import GuideText from '../components/GuideText.astro';
+import CtaGroup from '../components/CtaGroup.astro';
+import Glyph from '../components/Glyph.astro';
+import { GUIDES, GUIDE_BY_SLUG, assertValidGuides, guidePlainText, type Guide } from '../data/guides';
+import { article, breadcrumbList, faqPage, organization } from '../lib/jsonld';
+
+export function getStaticPaths() {
+  const staticPageExtRe = /\.(astro|md|mdx|html|ts|js)$/;
+  const indexPageRe = /^index\.(astro|md|mdx|html|ts|js)$/;
+  const pagesDir = path.resolve(process.cwd(), 'src/pages');
+
+  if (!existsSync(pagesDir)) {
+    throw new Error(`Cannot validate guide slugs: pages directory not found at ${pagesDir}`);
+  }
+
+  const reservedRoutes = new Set<string>(['index', '404']);
+  for (const entry of readdirSync(pagesDir, { withFileTypes: true })) {
+    if (entry.name.startsWith('[') || entry.name.startsWith('_')) continue;
+    if (entry.isFile() && staticPageExtRe.test(entry.name)) {
+      reservedRoutes.add(entry.name.replace(staticPageExtRe, ''));
+    } else if (entry.isDirectory()) {
+      const subEntries = readdirSync(path.join(pagesDir, entry.name), { withFileTypes: true });
+      const hasIndexRoute = subEntries.some((sub) => sub.isFile() && indexPageRe.test(sub.name));
+      if (hasIndexRoute) {
+        reservedRoutes.add(entry.name);
+      }
+    }
+  }
+
+  assertValidGuides(GUIDES, reservedRoutes);
+
+  return GUIDES.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: Guide;
+}
+
+const { guide } = Astro.props;
+const visibleFaqs = guide.faq.map((f) => ({ q: f.q, a: guidePlainText(f.a) }));
+const related = guide.relatedSlugs.map((slug) => GUIDE_BY_SLUG.get(slug)!).filter(Boolean);
+---
+
+<BaseLayout
+  title={guide.title}
+  description={guide.description}
+  ogType="article"
+  jsonLd={[
+    organization(),
+    article(guide),
+    breadcrumbList({ slug: guide.slug, name: guide.h1 }),
+    faqPage(visibleFaqs),
+  ]}
+>
+  <PageHeader eyebrow={guide.eyebrow} title={guide.h1} narrator={guide.narrator} lede={guide.lede}>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">{guide.h1}</li>
+      </ol>
+    </nav>
+    <dl class="quick-facts" aria-label="Quick facts">
+      {
+        guide.quickFacts.map((fact) => (
+          <div class="fact">
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </PageHeader>
+
+  <section class="section guide-body" data-phase="night">
+    <div class="container">
+      <article class="prose guide-prose">
+        {
+          guide.sections.map((section) => (
+            <Fragment>
+              <h2 id={section.id}>{section.heading}</h2>
+              {section.blocks.map((block, blockIndex) =>
+                block.kind === 'p' ? (
+                  <p>
+                    <GuideText parts={block.parts} />
+                  </p>
+                ) : block.kind === 'ul' ? (
+                  <ul>
+                    {block.items.map((item) => (
+                      <li>
+                        <GuideText parts={item} />
+                      </li>
+                    ))}
+                  </ul>
+                ) : block.kind === 'ol' ? (
+                  <ol>
+                    {block.items.map((item) => (
+                      <li>
+                        <GuideText parts={item} />
+                      </li>
+                    ))}
+                  </ol>
+                ) : block.kind === 'table' ? (
+                  <div
+                    class="table-wrap"
+                    role="region"
+                    aria-labelledby={`${section.id}-table-${blockIndex}`}
+                    tabindex="0"
+                  >
+                    <table>
+                      <caption id={`${section.id}-table-${blockIndex}`}>{block.caption}</caption>
+                      <thead>
+                        <tr>
+                          {block.headers.map((header) => (
+                            <th scope="col">{header}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {block.rows.map((row) => (
+                          <tr>
+                            <th scope="row">
+                              <GuideText parts={row.head} />
+                            </th>
+                            {row.cells.map((cell) => (
+                              <td>
+                                <GuideText parts={cell} />
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <aside class="guide-note">
+                    {block.label && <p class="note-label">{block.label}</p>}
+                    <p>
+                      <GuideText parts={block.parts} />
+                    </p>
+                  </aside>
+                ),
+              )}
+            </Fragment>
+          ))
+        }
+      </article>
+    </div>
+  </section>
+
+  <section id="faq" class="section guide-faq" data-phase="night" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="faq-wrap">
+        <p class="eyebrow"><Glyph name="moon" class="eyebrow-glyph" /> Common questions</p>
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <div class="faq-list">
+          {
+            guide.faq.map((f, i) => (
+              <details id={f.id} open={i === 0}>
+                <summary>{f.q}</summary>
+                <p>
+                  <GuideText parts={f.a} />
+                </p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section guide-related" data-phase="night" aria-labelledby="related-title">
+    <div class="container">
+      <div class="related-wrap">
+        <h2 id="related-title">More party game guides</h2>
+        <ul class="related-grid">
+          {
+            related.map((rel) => (
+              <li>
+                <a class="related-card" href={`/${rel.slug}/`}>
+                  <span class="related-eyebrow">{rel.eyebrow}</span>
+                  <h3>{rel.cardTitle}</h3>
+                  <p>{rel.cardBlurb}</p>
+                  <span class="related-link">
+                    Read guide <Glyph name="arrow" />
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section guide-cta" data-phase="night" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-card">
+        <h2 id="cta-title">{guide.cta.heading}</h2>
+        {guide.cta.narrator && <p class="narrator cta-line">{guide.cta.narrator}</p>}
+        <p class="cta-body">
+          <GuideText parts={guide.cta.body} />
+        </p>
+        <CtaGroup align="center" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .crumbs {
+    margin-top: 0.9rem;
+  }
+  .crumbs ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-rounded);
+    font-weight: 700;
+    font-size: var(--step--1);
+    color: var(--text-secondary);
+  }
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 0.45rem;
+    color: var(--text-tertiary);
+  }
+  .crumbs a {
+    min-height: var(--tap);
+    min-width: var(--tap);
+    padding-inline: 0.35rem;
+    margin-inline-start: -0.35rem;
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+  }
+
+  .quick-facts {
+    margin: 1.75rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 0.75rem;
+    max-width: 60rem;
+  }
+  .fact {
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-card);
+    background: var(--bg-night-elevated);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    display: grid;
+    gap: 0.2rem;
+  }
+  .fact dt {
+    font-family: var(--font-rounded);
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-moon);
+  }
+  .fact dd {
+    margin: 0;
+    font-family: var(--font-rounded);
+    font-weight: 750;
+    font-size: var(--step-0);
+    color: var(--text-primary);
+  }
+
+  .guide-body {
+    padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+    padding-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  }
+  .guide-prose {
+    max-width: 60rem;
+  }
+  .guide-prose > :not(.table-wrap) {
+    max-width: var(--text-w);
+  }
+  .guide-prose > h2:first-child {
+    margin-top: 0;
+  }
+  .guide-prose .table-wrap {
+    margin-top: 1.4em;
+    margin-bottom: 1.4em;
+  }
+  .guide-prose .table-wrap table {
+    min-width: 36rem;
+  }
+  .guide-prose caption {
+    caption-side: top;
+    text-align: left;
+    padding: 0.85rem 0.95rem;
+    font-family: var(--font-rounded);
+    font-weight: 750;
+    font-size: var(--step--1);
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg-night-raised);
+  }
+  .guide-prose tbody tr:last-child th,
+  .guide-prose tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .guide-prose th[scope='row'] {
+    font-family: var(--font-sans);
+    font-weight: 650;
+    color: var(--text-primary);
+  }
+  .guide-note {
+    margin-top: 1.4em;
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--radius-card);
+    background: var(--bg-night-elevated);
+    box-shadow: inset 0 0 0 1px rgb(167 139 250 / 0.22);
+    display: grid;
+    gap: 0.35rem;
+  }
+  .note-label {
+    font-family: var(--font-rounded);
+    font-weight: 800;
+    font-size: var(--step--1);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-moon);
+  }
+
+  /* ---------- FAQ (matches support.astro) ---------- */
+  .guide-faq {
+    padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+    padding-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    border-top: 1px solid var(--rule);
+  }
+  .faq-wrap {
+    max-width: 52rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .eyebrow :global(.eyebrow-glyph) {
+    width: 1.1em;
+    height: 1.1em;
+  }
+  .faq-wrap h2 {
+    font-size: var(--step-3);
+    margin-bottom: 0.4rem;
+  }
+  .faq-list {
+    display: grid;
+    gap: 0.6rem;
+  }
+  details {
+    border-radius: var(--radius-card);
+    background: var(--bg-night-elevated);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.2rem;
+    font-family: var(--font-rounded);
+    font-weight: 800;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    flex: none;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--accent-primary);
+    transition: transform 0.25s var(--ease-out);
+  }
+  details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  details p {
+    padding: 0 1.2rem 1.2rem;
+    color: var(--text-secondary);
+  }
+
+  /* ---------- Related guides ---------- */
+  .guide-related {
+    padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+    padding-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    border-top: 1px solid var(--rule);
+  }
+  .related-wrap {
+    max-width: 60rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .related-wrap h2 {
+    font-size: var(--step-2);
+  }
+  .related-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+  }
+  .related-card {
+    height: 100%;
+    padding: 1.4rem 1.5rem;
+    border-radius: var(--radius-card);
+    background: var(--bg-night-elevated);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    text-decoration: none;
+    display: grid;
+    gap: 0.55rem;
+    align-content: start;
+    transition:
+      transform 0.25s var(--ease-out),
+      box-shadow 0.25s var(--ease-out);
+  }
+  .related-card:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 0 0 1px rgb(167 139 250 / 0.4);
+    text-decoration: none;
+  }
+  .related-eyebrow {
+    font-family: var(--font-rounded);
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-moon);
+  }
+  .related-card h3 {
+    font-size: var(--step-1);
+    color: var(--text-primary);
+  }
+  .related-card p {
+    font-size: var(--step--1);
+    color: var(--text-secondary);
+  }
+  .related-link {
+    margin-top: 0.35rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-rounded);
+    font-weight: 800;
+    font-size: var(--step--1);
+    color: var(--accent-primary);
+  }
+  .related-link :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* ---------- Bottom CTA ---------- */
+  .guide-cta {
+    padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+    padding-bottom: var(--space-section);
+  }
+  .cta-card {
+    max-width: 60rem;
+    padding: clamp(2rem, 1.5rem + 2.5vw, 3.25rem) clamp(1.4rem, 1rem + 2vw, 2.5rem);
+    border-radius: var(--radius-sheet);
+    background:
+      radial-gradient(32rem 18rem at 50% 0%, rgb(167 139 250 / 0.18), transparent 72%),
+      var(--bg-night-elevated);
+    box-shadow: inset 0 0 0 1px rgb(167 139 250 / 0.25);
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 0.9rem;
+  }
+  .cta-card h2 {
+    font-size: var(--step-3);
+    max-width: 24ch;
+  }
+  .cta-line {
+    font-size: var(--step-1);
+    color: var(--accent-moon);
+  }
+  .cta-body {
+    max-width: 38rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+  }
+</style>

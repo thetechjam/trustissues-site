@@ -56,3 +56,53 @@ export const faqPage = (items: { q: string; a: string }[]): JsonLd => ({
     acceptedAnswer: { '@type': 'Answer', text: a },
   })),
 });
+
+export interface ArticleInput {
+  slug: string;
+  title: string;
+  description: string;
+  datePublished: string;
+  dateModified: string;
+}
+
+export const article = (guide: ArticleInput): JsonLd => {
+  const url = absoluteUrl(`/${guide.slug}/`);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: guide.title,
+    description: guide.description,
+    url,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    image: absoluteUrl(SITE.ogImage),
+    datePublished: guide.datePublished,
+    dateModified: guide.dateModified,
+    author: { '@id': `${SITE.url}/#org` },
+    publisher: { '@id': `${SITE.url}/#org` },
+    inLanguage: 'en',
+  };
+};
+
+export interface BreadcrumbInput {
+  slug: string;
+  name: string;
+}
+
+export const breadcrumbList = (guide: BreadcrumbInput): JsonLd => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: absoluteUrl('/'),
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: guide.name,
+      item: absoluteUrl(`/${guide.slug}/`),
+    },
+  ],
+});

@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import appIcon from '../assets/images/app-icon.png';
 import missumaiBadge from '../assets/badges/missumai-featured-dark.svg?url&no-inline';
 import { SITE } from '../config';
+import { GUIDES } from '../data/guides';
 ---
 
 <footer class="site-footer">
@@ -22,13 +23,28 @@ import { SITE } from '../config';
         <a href="https://missumai.com/p/trust-issues"><img src={missumaiBadge} alt="Featured on MissumAI" width="176" height="48" loading="lazy" decoding="async"></a>
       </div>
     </div>
-    <nav aria-label="Footer">
-      <ul>
-        <li><a href="/support/">Support</a></li>
-        <li><a href="/privacy/">Privacy Policy</a></li>
-        <li><a href="/terms/">Terms of Use</a></li>
-        <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-      </ul>
+    <nav class="footer-nav" aria-label="Footer">
+      <div class="nav-group">
+        <p class="nav-heading">Guides</p>
+        <ul>
+          {
+            GUIDES.map((g) => (
+              <li>
+                <a href={`/${g.slug}/`}>{g.navLabel}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-heading">Trust Issues</p>
+        <ul>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        </ul>
+      </div>
     </nav>
     <div class="legal">
       <p>© 2026 {SITE.company} · {SITE.author}. Made by <a href={SITE.companyUrl}>The Tech JAM</a>.</p>
@@ -84,18 +100,36 @@ import { SITE } from '../config';
     height: 48px;
     max-width: none;
   }
+  .footer-nav {
+    display: flex;
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .nav-group {
+    display: grid;
+    gap: 0.35rem;
+    text-align: right;
+  }
+  .nav-heading {
+    margin: 0;
+    font-family: var(--font-rounded);
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-moon);
+  }
   ul {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
     gap: 0.1rem;
-    text-align: right;
   }
   ul a {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
+    min-height: 44px;
     color: var(--text-secondary);
     text-decoration: none;
     font-weight: 500;
@@ -117,7 +151,11 @@ import { SITE } from '../config';
     .inner {
       grid-template-columns: 1fr;
     }
-    ul {
+    .footer-nav {
+      flex-wrap: wrap;
+      gap: 1.75rem 2.5rem;
+    }
+    .nav-group {
       text-align: left;
     }
   }
