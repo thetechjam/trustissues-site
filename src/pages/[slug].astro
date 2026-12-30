@@ -1,13 +1,39 @@
 ---
+import { existsSync, readdirSync } from 'node:fs';
+import path from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import GuideText from '../components/GuideText.astro';
 import CtaGroup from '../components/CtaGroup.astro';
 import Glyph from '../components/Glyph.astro';
-import { GUIDES, GUIDE_BY_SLUG, guidePlainText, type Guide } from '../data/guides';
+import { GUIDES, GUIDE_BY_SLUG, assertValidGuides, guidePlainText, type Guide } from '../data/guides';
 import { article, breadcrumbList, faqPage, organization } from '../lib/jsonld';
 
 export function getStaticPaths() {
+  const staticPageExtRe = /\.(astro|md|mdx|html|ts|js)$/;
+  const indexPageRe = /^index\.(astro|md|mdx|html|ts|js)$/;
+  const pagesDir = path.resolve(process.cwd(), 'src/pages');
+
+  if (!existsSync(pagesDir)) {
+    throw new Error(`Cannot validate guide slugs: pages directory not found at ${pagesDir}`);
+  }
+
+  const reservedRoutes = new Set<string>(['index', '404']);
+  for (const entry of readdirSync(pagesDir, { withFileTypes: true })) {
+    if (entry.name.startsWith('[') || entry.name.startsWith('_')) continue;
+    if (entry.isFile() && staticPageExtRe.test(entry.name)) {
+      reservedRoutes.add(entry.name.replace(staticPageExtRe, ''));
+    } else if (entry.isDirectory()) {
+      const subEntries = readdirSync(path.join(pagesDir, entry.name), { withFileTypes: true });
+      const hasIndexRoute = subEntries.some((sub) => sub.isFile() && indexPageRe.test(sub.name));
+      if (hasIndexRoute || subEntries.some((sub) => !sub.name.startsWith('_'))) {
+        reservedRoutes.add(entry.name);
+      }
+    }
+  }
+
+  assertValidGuides(GUIDES, reservedRoutes);
+
   return GUIDES.map((guide) => ({
     params: { slug: guide.slug },
     props: { guide },
@@ -60,7 +86,7 @@ const related = guide.relatedSlugs.map((slug) => GUIDE_BY_SLUG.get(slug)!).filte
           guide.sections.map((section) => (
             <Fragment>
               <h2 id={section.id}>{section.heading}</h2>
-              {section.blocks.map((block) =>
+              {section.blocks.map((block, blockIndex) =>
                 block.kind === 'p' ? (
                   <p>
                     <GuideText parts={block.parts} />
@@ -82,9 +108,14 @@ const related = guide.relatedSlugs.map((slug) => GUIDE_BY_SLUG.get(slug)!).filte
                     ))}
                   </ol>
                 ) : block.kind === 'table' ? (
-                  <div class="table-wrap" tabindex="0">
+                  <div
+                    class="table-wrap"
+                    role="region"
+                    aria-labelledby={`${section.id}-table-${blockIndex}`}
+                    tabindex="0"
+                  >
                     <table>
-                      <caption>{block.caption}</caption>
+                      <caption id={`${section.id}-table-${blockIndex}`}>{block.caption}</caption>
                       <thead>
                         <tr>
                           {block.headers.map((header) => (
@@ -124,7 +155,7 @@ const related = guide.relatedSlugs.map((slug) => GUIDE_BY_SLUG.get(slug)!).filte
     </div>
   </section>
 
-  <section class="section guide-faq" data-phase="night" aria-labelledby="faq-title">
+  <section id="faq" class="section guide-faq" data-phase="night" aria-labelledby="faq-title">
     <div class="container">
       <div class="faq-wrap">
         <p class="eyebrow"><Glyph name="moon" class="eyebrow-glyph" /> Common questions</p>
@@ -185,7 +216,7 @@ const related = guide.relatedSlugs.map((slug) => GUIDE_BY_SLUG.get(slug)!).filte
 
 <style>
   .crumbs {
-    margin-top: 1.25rem;
+    margin-top: 0.9rem;
   }
   .crumbs ol {
     list-style: none;
@@ -206,6 +237,12 @@ const related = guide.relatedSlugs.map((slug) => GUIDE_BY_SLUG.get(slug)!).filte
     color: var(--text-tertiary);
   }
   .crumbs a {
+    min-height: var(--tap);
+    min-width: var(--tap);
+    padding-inline: 0.35rem;
+    margin-inline-start: -0.35rem;
+    display: inline-flex;
+    align-items: center;
     color: var(--text-secondary);
     text-decoration: none;
   }
