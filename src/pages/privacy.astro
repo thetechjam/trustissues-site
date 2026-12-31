@@ -8,7 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { SITE } from '../config';
 
-const effective = 'December 15, 2026';
+const effective = 'December 31, 2026';
 const mail = `mailto:${SITE.email}`;
 const toc: [string, string][] = [
   ['who', 'Who we are'],
@@ -80,7 +80,7 @@ const deleteMail = `mailto:${SITE.email}?subject=${encodeURIComponent('Trust Iss
         <h3>Pass-and-play (one phone)</h3>
         <p>
           When you play on a single device, the player names and the game exist only in the app’s memory on that phone. The app doesn’t sign
-          you in or send the game to our servers, and everything is gone when you close the app.
+          you in or send the game to our servers, and the names and the game are gone when you close the app.
         </p>
 
         <h3>Online rooms (everyone on their own phone)</h3>
@@ -127,7 +127,8 @@ const deleteMail = `mailto:${SITE.email}?subject=${encodeURIComponent('Trust Iss
         </p>
         <p>
           On your phone, the Firebase software keeps your anonymous sign-in and a local cache of room data so the game stays responsive. The app
-          itself doesn’t store anything else on your device.
+          also keeps a small record on your device of how many games you’ve finished, an ID for the last one, and when and in which app version
+          it last asked for a rating. It contains no names or room codes, and we don’t collect it.
         </p>
 
         <h2 id="visibility">Who can see your game data</h2>
